@@ -20,7 +20,11 @@ import { projects } from '../data/site';
 						</ul>
 					</div>
 					<div class="links">
-						<a href={p.link} target="_blank" rel="noopener">Live <span class="ext">↗</span></a>
+						{p.link && (
+							<a href={p.link} target="_blank" rel="noopener">
+								{p.linkLabel ?? 'Live'} <span class="ext">↗</span>
+							</a>
+						)}
 						<a href={p.repo} target="_blank" rel="noopener">Source <span class="ext">↗</span></a>
 					</div>
 				</article>

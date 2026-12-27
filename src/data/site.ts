@@ -33,32 +33,33 @@ export const site = {
 	],
 };
 
-export const projects = [
+export interface Project {
+	year: string;
+	title: string;
+	description: string;
+	tags: string[];
+	link?: string;
+	linkLabel?: string;
+	repo: string;
+}
+
+export const projects: Project[] = [
 	{
 		year: '2026',
-		title: 'Network & Security Infrastructure Setup',
+		title: 'EJC Fitness Gym — ERP & Management System',
 		description:
-			'Configured, segmented, and hardened local network topology and hardware endpoints, applying access controls, firewall rules, and vulnerability checks.',
-		tags: ['Networking', 'Cybersecurity', 'Hardware'],
-		link: '#',
-		repo: '#',
+			'Multi-branch gym ERP built with ASP.NET Core 8.0 and SQL Server featuring membership lifecycle management, general ledger & operating expense analytics, automated PayMongo billing, SignalR real-time dashboards, and hardened security (RBAC, JWT, rate limiting, security audit logs, and 70+ xUnit tests).',
+		tags: ['C#', 'ASP.NET Core 8.0', 'SQL Server', 'SignalR', 'PayMongo', 'RBAC & Security'],
+		repo: 'https://github.com/julreyros123/EJCFitnessGym',
 	},
 	{
 		year: '2026',
-		title: 'Enterprise Web System',
+		title: 'Walletly (Cbudget)',
 		description:
-			'Structured MVC web application built with C# and ASP.NET MVC featuring role-based authentication, clean data modeling, and SQL database integration.',
-		tags: ['C#', 'ASP.NET MVC', 'SQL'],
-		link: '#',
-		repo: '#',
-	},
-	{
-		year: '2025',
-		title: 'Management Portal & Backend',
-		description:
-			'Full-featured web system developed in Laravel with secure session handling, CRUD workflows, and responsive administrative views.',
-		tags: ['Laravel', 'PHP', 'MySQL'],
-		link: '#',
-		repo: '#',
+			'Offline-first allowance (baon) tracker, savings vault, and risk-free virtual investing simulator for students. Built with React Native (Expo), TypeScript, Tamagui, local SQLite with an offline sync queue, and Supabase PostgreSQL (Row-Level Security), backed by 354 Jest unit tests.',
+		tags: ['TypeScript', 'React Native (Expo)', 'SQLite', 'Supabase / PostgreSQL', 'Tamagui', 'Jest'],
+		link: 'https://github.com/julreyros123/walletly/releases/latest',
+		linkLabel: 'APK Release',
+		repo: 'https://github.com/julreyros123/walletly',
 	},
 ];
