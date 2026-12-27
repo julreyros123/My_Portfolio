@@ -1,0 +1,165 @@
+---
+import { site } from '../data/site';
+---
+
+<section id="about">
+	<div class="container">
+		<p class="section-label">01 / About</p>
+		<div class="grid">
+			<div>
+				<h2 class="lead" data-split>
+					From <span class="serif">hardware &amp; networks</span> to secure web applications.
+				</h2>
+				<p class="bio" data-fade>{site.about}</p>
+				<div class="meta" data-fade>
+					<div>
+						<span class="meta-key">Location</span>
+						<span class="meta-val">{site.location}</span>
+					</div>
+					<div>
+						<span class="meta-key">Status</span>
+						<span class="meta-val">{site.availability}</span>
+					</div>
+				</div>
+			</div>
+
+			<div class="capabilities">
+				<div class="certs">
+					<h3>Certifications</h3>
+					<ul data-stagger>
+						{site.certifications.map((c) => <li>{c}</li>)}
+					</ul>
+				</div>
+
+				<h3>Core stack &amp; strengths</h3>
+				<ul class="skills" data-stagger>
+					{site.skills.map((s) => <li>{s}</li>)}
+				</ul>
+			</div>
+		</div>
+	</div>
+</section>
+
+<style>
+	.grid {
+		display: grid;
+		grid-template-columns: 1.25fr 0.95fr;
+		gap: 5rem;
+		align-items: start;
+	}
+
+	.lead {
+		font-size: clamp(1.85rem, 3.2vw, 2.6rem);
+		font-weight: 400;
+		line-height: 1.2;
+		letter-spacing: -0.03em;
+		margin: 0 0 1.5rem;
+	}
+
+	.serif {
+		font-family: var(--font-serif);
+		font-style: italic;
+		font-weight: 400;
+		font-size: 1.12em;
+		color: #d6d6d0;
+	}
+
+	.bio {
+		color: var(--muted);
+		font-size: 1.05rem;
+		line-height: 1.75;
+		margin: 0 0 2.5rem;
+		max-width: 38rem;
+	}
+
+	.meta {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 3rem;
+		padding-top: 1.75rem;
+		border-top: 1px solid var(--border);
+	}
+
+	.meta-key {
+		display: block;
+		font-family: var(--font-mono);
+		font-size: 0.72rem;
+		text-transform: uppercase;
+		letter-spacing: 0.1em;
+		color: var(--subtle);
+		margin-bottom: 0.35rem;
+	}
+
+	.meta-val {
+		font-size: 0.95rem;
+		color: var(--text);
+	}
+
+	h3 {
+		font-family: var(--font-mono);
+		font-size: 0.75rem;
+		font-weight: 400;
+		text-transform: uppercase;
+		letter-spacing: 0.12em;
+		color: var(--subtle);
+		margin: 0 0 1rem;
+	}
+
+	.certs {
+		margin-bottom: 2.5rem;
+	}
+
+	.certs ul {
+		list-style: none;
+		padding: 0;
+		margin: 0;
+		border-top: 1px solid var(--border);
+	}
+
+	.certs li {
+		padding: 0.95rem 0;
+		border-bottom: 1px solid var(--border);
+		font-size: 0.96rem;
+		color: var(--text);
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+	}
+
+	.certs li::after {
+		content: 'Verified';
+		font-family: var(--font-mono);
+		font-size: 0.7rem;
+		letter-spacing: 0.08em;
+		text-transform: uppercase;
+		color: var(--muted);
+	}
+
+	.skills {
+		list-style: none;
+		padding: 0;
+		margin: 0;
+		display: grid;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		border-top: 1px solid var(--border);
+	}
+
+	.skills li {
+		padding: 0.9rem 0.5rem 0.9rem 0;
+		border-bottom: 1px solid var(--border);
+		font-size: 0.93rem;
+		color: var(--muted);
+		transition: color 0.2s ease;
+	}
+
+	.skills li:hover {
+		color: var(--text);
+	}
+
+	@media (max-width: 860px) {
+		.grid {
+			grid-template-columns: 1fr;
+			gap: 3rem;
+		}
+	}
+</style>

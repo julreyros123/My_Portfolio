@@ -1,0 +1,60 @@
+---
+import { site } from '../data/site';
+---
+
+<section id="contact" class="contact">
+	<div class="container">
+		<p class="section-label">03 / Contact</p>
+		<div class="inner">
+			<h2 data-split>
+				Have a project in mind? <span class="serif">Let’s talk.</span>
+			</h2>
+			<p data-fade>
+				Whether you’re looking to collaborate, hire, or simply say hello, feel free to reach out directly.
+			</p>
+			<div class="actions" data-fade>
+				<a href={`mailto:${site.email}`} class="btn btn-primary">{site.email}</a>
+				<a href={site.resumeUrl} class="btn">View résumé</a>
+			</div>
+		</div>
+	</div>
+</section>
+
+<style>
+	.contact {
+		position: relative;
+		background: radial-gradient(60% 80% at 50% 100%, rgba(255, 255, 255, 0.05) 0%, transparent 75%);
+	}
+
+	.inner {
+		padding: 2rem 0 1rem;
+		max-width: 42rem;
+	}
+
+	h2 {
+		font-size: clamp(2.1rem, 4.5vw, 3.4rem);
+		font-weight: 400;
+		line-height: 1.12;
+		letter-spacing: -0.035em;
+		margin: 0 0 1.25rem;
+	}
+
+	.serif {
+		font-family: var(--font-serif);
+		font-style: italic;
+		color: #c8c8c2;
+	}
+
+	p {
+		color: var(--muted);
+		font-size: 1.05rem;
+		margin: 0 0 2.25rem;
+		max-width: 32rem;
+	}
+
+	.actions {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 1rem;
+	}
+</style>

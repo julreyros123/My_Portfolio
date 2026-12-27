@@ -1,0 +1,106 @@
+---
+import { site } from '../data/site';
+
+const links = [
+	{ href: '#about', label: 'About' },
+	{ href: '#projects', label: 'Work' },
+	{ href: '#contact', label: 'Contact' },
+];
+---
+
+<header>
+	<nav class="container">
+		<a href="#top" class="logo">{site.navName}</a>
+		<ul>
+			{links.map((l) => (
+				<li>
+					<a href={l.href}>{l.label}</a>
+				</li>
+			))}
+		</ul>
+	</nav>
+</header>
+
+<style>
+	header {
+		position: fixed;
+		top: 0;
+		left: 0;
+		right: 0;
+		z-index: 20;
+		background: linear-gradient(to bottom, rgba(10, 10, 10, 0.9) 0%, rgba(10, 10, 10, 0.45) 60%, transparent 100%);
+		pointer-events: none;
+		animation: navIn 0.8s var(--ease-out) both;
+	}
+
+	@keyframes navIn {
+		from {
+			opacity: 0;
+			transform: translateY(-10px);
+		}
+		to {
+			opacity: 1;
+			transform: translateY(0);
+		}
+	}
+
+	nav {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		height: 5rem;
+		pointer-events: auto;
+	}
+
+	.logo {
+		font-weight: 500;
+		font-size: 0.95rem;
+		letter-spacing: -0.01em;
+		color: var(--text);
+	}
+
+	ul {
+		display: flex;
+		gap: 2.25rem;
+		list-style: none;
+		margin: 0;
+		padding: 0;
+	}
+
+	ul a {
+		position: relative;
+		color: var(--muted);
+		font-size: 0.85rem;
+		letter-spacing: 0.02em;
+		padding-bottom: 3px;
+		transition: color 0.25s ease;
+	}
+
+	ul a::after {
+		content: '';
+		position: absolute;
+		left: 0;
+		right: 0;
+		bottom: 0;
+		height: 1px;
+		background: var(--text);
+		transform: scaleX(0);
+		transform-origin: right center;
+		transition: transform 0.3s var(--ease-out);
+	}
+
+	ul a:hover {
+		color: var(--text);
+	}
+
+	ul a:hover::after {
+		transform: scaleX(1);
+		transform-origin: left center;
+	}
+
+	@media (max-width: 520px) {
+		ul {
+			gap: 1.25rem;
+		}
+	}
+</style>
